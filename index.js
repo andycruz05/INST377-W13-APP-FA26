@@ -11,13 +11,15 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-
+app.use(express.static(__dirname + '/public'))
 // Initialize Supabase
 const supabase = createClient(
     process.env.SUPABASE_URL,
     process.env.SUPABASE_KEY
 );
-
+app.get('/', (req, res) => {
+    res.sendFile('public/soccer.html', { root: __dirame});
+})
 // HOME PAGE
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
