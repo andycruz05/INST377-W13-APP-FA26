@@ -1,19 +1,3 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
-const dotenv = require('dotenv');
-
-const app = express();
-const port = 3000;
-dotenv.config();
-
-app.use(bodyParser.json());
-
-// Initialize Supabase Client
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_KEY;
-const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 const express = require("express");
 const path = require("path");
@@ -23,10 +7,12 @@ const { createClient } = require("@supabase/supabase-js");
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+// Initialize Supabase
 const supabase = createClient(
     process.env.SUPABASE_URL,
     process.env.SUPABASE_KEY
@@ -41,9 +27,13 @@ app.get("/", (req, res) => {
 app.get("/api/team", async (req, res) => {
     const teamName = req.query.search;
 
+    if (!teamName) {
+        return res.status(400).json({ error: "Team name is required" });
+    }
+
     try {
         const response = await fetch(
-            `https://v3.football.api-sports.io/teams?search=${teamName}`,
+            `https://v3.football.api-sports.io/teams?search=${encodeURIComponent(teamName)}`,
             {
                 headers: {
                     "x-apisports-key": process.env.FOOTBALL_API_KEY
@@ -51,9 +41,15 @@ app.get("/api/team", async (req, res) => {
             }
         );
 
+        if (!response.ok) {
+            throw new Error(`API returned ${response.status}`);
+        }
+
         const data = await response.json();
         res.json(data);
+
     } catch (error) {
+        console.error(error);
         res.status(500).json({ error: "Unable to get team data" });
     }
 });
@@ -93,8 +89,7 @@ app.post("/api/favorites", async (req, res) => {
     res.json(data);
 });
 
-const PORT = process.env.PORT || 3000;
-
+// START SERVER
 app.listen(PORT, () => {
     console.log(`App running on port ${PORT}`);
 });
