@@ -150,4 +150,40 @@ Example:
 
 This endpoint returns match information including teams, dates, venues, scores, and match status.
 
-### GET /api/f
+### GET /api/favorites
+
+Retrieves all saved favorite teams from the Supabase database.
+
+### POST /api/favorites
+
+Adds a new favorite team to the Supabase database.
+
+The request body should contain:
+
+```json
+{
+  "team_id": 42,
+  "team_name": "Arsenal",
+  "team_logo": "https://example.com/logo.png"
+}
+```
+
+## Known Bugs
+
+The same soccer team can currently be added to the favorites list more than once.
+
+A misspelled or incomplete team name may return no results or unexpected results.
+
+API Football requests may stop working temporarily if the API request limit is reached.
+
+## Future Development
+
+Future improvements could include:
+
+- Allowing users to remove teams from favorites
+- Preventing duplicate favorite teams
+- Adding user accounts so each user has their own favorites
+- Adding league standings
+- Adding more detailed player statistics
+- Adding live match information
+- Adding more search and filtering options
