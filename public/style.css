@@ -5,7 +5,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f5f5f5;
+    background-color: #f4f4f4;
     color: #222;
 }
 
@@ -14,10 +14,10 @@ nav {
     justify-content: space-between;
     align-items: center;
 
-    padding: 15px 40px;
-
-    background: #222;
+    background-color: #222;
     color: white;
+
+    padding: 15px 40px;
 }
 
 nav h2 {
@@ -50,25 +50,41 @@ main {
     font-size: 48px;
 }
 
-.main-button,
-button {
+.main-button {
     display: inline-block;
 
-    padding: 10px 18px;
+    background-color: #222;
+    color: white;
 
-    border: none;
+    padding: 12px 20px;
+
     border-radius: 6px;
-
-    cursor: pointer;
 
     text-decoration: none;
 
-    background: #222;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #222;
     color: white;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
 }
 
 .search-section {
     display: flex;
+
     gap: 10px;
 
     margin-bottom: 30px;
@@ -79,23 +95,27 @@ button {
 
     padding: 12px;
 
-    border: 1px solid #aaa;
-    border-radius: 6px;
-
     font-size: 16px;
+
+    border: 1px solid #aaa;
+
+    border-radius: 6px;
 }
 
 .team-card {
     display: flex;
+
     align-items: center;
+
     gap: 30px;
 
-    background: white;
+    background-color: white;
 
     padding: 25px;
-    margin-bottom: 40px;
 
     border-radius: 10px;
+
+    margin-bottom: 40px;
 }
 
 .team-logo {
@@ -103,17 +123,17 @@ button {
 }
 
 .playerSwiper {
-    padding: 20px 40px 45px;
+    padding: 20px 40px 50px;
 }
 
 .player-card {
-    background: white;
-
-    text-align: center;
+    background-color: white;
 
     padding: 20px;
 
     border-radius: 10px;
+
+    text-align: center;
 }
 
 .player-card img {
@@ -126,19 +146,18 @@ button {
 }
 
 .chart-container {
-    background: white;
+    background-color: white;
 
     padding: 25px;
-
-    margin-bottom: 40px;
 
     border-radius: 10px;
 }
 
 .match-card {
-    background: white;
+    background-color: white;
 
     padding: 15px;
+
     margin-bottom: 12px;
 
     border-radius: 8px;
@@ -146,11 +165,12 @@ button {
 
 .favorite-card {
     display: flex;
+
     align-items: center;
 
     gap: 15px;
 
-    background: white;
+    background-color: white;
 
     padding: 10px;
 
@@ -161,6 +181,9 @@ button {
 
 .favorite-card img {
     width: 45px;
+    height: 45px;
+
+    object-fit: contain;
 }
 
 .hidden {
@@ -175,16 +198,25 @@ section {
 
     nav {
         flex-direction: column;
+
         gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .home h1 {
+        font-size: 34px;
     }
 
     .team-card {
         flex-direction: column;
+
         text-align: center;
     }
 
     .search-section {
         flex-direction: column;
     }
-
 }

@@ -4,24 +4,28 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Soccer Explorer</title>
 
+    <!-- Swiper CSS -->
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     >
 
-    <link rel="stylesheet" href="style.css">
-
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
 </head>
 
 <body>
 
 <nav>
-
     <h2>Soccer Team Explorer</h2>
 
     <div>
@@ -29,7 +33,6 @@
         <a href="about.html">About</a>
         <a href="soccer.html">Soccer Explorer</a>
     </div>
-
 </nav>
 
 <main>
@@ -52,9 +55,14 @@
 
     <p id="message"></p>
 
+    <!-- TEAM INFORMATION -->
     <section id="teamResults"></section>
 
-    <section id="playerSection" class="hidden">
+    <!-- PLAYERS -->
+    <section
+        id="playerSection"
+        class="hidden"
+    >
 
         <h2>Current Squad</h2>
 
@@ -62,7 +70,8 @@
 
             <div
                 id="playerSlides"
-                class="swiper-wrapper">
+                class="swiper-wrapper"
+            >
             </div>
 
             <div class="swiper-button-next"></div>
@@ -72,28 +81,35 @@
 
     </section>
 
-    <section id="chartSection" class="hidden">
+    <!-- CHART.JS -->
+    <section
+        id="chartSection"
+        class="hidden"
+    >
 
         <h2>Squad Positions</h2>
 
         <div class="chart-container">
+
             <canvas id="positionChart"></canvas>
+
         </div>
 
     </section>
 
-    <section id="matchSection" class="hidden">
+    <!-- MATCH HISTORY -->
+    <section
+        id="matchSection"
+        class="hidden"
+    >
 
-        <h2>Upcoming Matches</h2>
+        <h2>2024-25 Match History</h2>
 
-        <div id="upcomingMatches"></div>
-
-        <h2>Recent Matches</h2>
-
-        <div id="recentMatches"></div>
+        <div id="matches"></div>
 
     </section>
 
+    <!-- FAVORITES -->
     <section>
 
         <h2>Favorite Teams</h2>
@@ -108,10 +124,12 @@
 
 </main>
 
+<!-- Swiper -->
 <script
     src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
 </script>
 
+<!-- Chart.js -->
 <script
     src="https://cdn.jsdelivr.net/npm/chart.js">
 </script>
@@ -119,4 +137,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>

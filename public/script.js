@@ -2,11 +2,15 @@ let currentTeam = null;
 let playerSwiper = null;
 let positionChart = null;
 
+
+// BUTTONS
+
 const searchButton =
     document.getElementById("searchButton");
 
 const loadFavoritesButton =
     document.getElementById("loadFavoritesButton");
+
 
 if (searchButton) {
     searchButton.addEventListener(
@@ -15,12 +19,16 @@ if (searchButton) {
     );
 }
 
+
 if (loadFavoritesButton) {
     loadFavoritesButton.addEventListener(
         "click",
         loadFavorites
     );
 }
+
+
+// SEARCH FOR TEAM
 
 async function searchTeam() {
 
@@ -33,13 +41,19 @@ async function searchTeam() {
     const message =
         document.getElementById("message");
 
+
     if (!teamName) {
+
         message.textContent =
             "Enter a team name.";
+
         return;
     }
 
-    message.textContent = "Loading...";
+
+    message.textContent =
+        "Loading...";
+
 
     try {
 
@@ -47,10 +61,15 @@ async function searchTeam() {
             `/api/team?search=${encodeURIComponent(teamName)}`
         );
 
-        const data = await response.json();
 
-        if (!data.response ||
-            data.response.length === 0) {
+        const data =
+            await response.json();
+
+
+        if (
+            !data.response ||
+            data.response.length === 0
+        ) {
 
             message.textContent =
                 "Team not found.";
@@ -58,19 +77,26 @@ async function searchTeam() {
             return;
         }
 
-        currentTeam = data.response[0];
+
+        currentTeam =
+            data.response[0];
+
 
         displayTeam(currentTeam);
 
+
         const teamID =
             currentTeam.team.id;
+
 
         await Promise.all([
             loadSquad(teamID),
             loadFixtures(teamID)
         ]);
 
+
         message.textContent = "";
+
 
     } catch (error) {
 
@@ -82,15 +108,25 @@ async function searchTeam() {
     }
 }
 
+
+// DISPLAY TEAM
+
 function displayTeam(result) {
 
-    const team = result.team;
-    const venue = result.venue;
+    const team =
+        result.team;
+
+    const venue =
+        result.venue;
 
     const results =
-        document.getElementById("teamResults");
+        document.getElementById(
+            "teamResults"
+        );
+
 
     results.innerHTML = `
+
         <div class="team-card">
 
             <img
@@ -101,25 +137,39 @@ function displayTeam(result) {
 
             <div>
 
-                <h2>${team.name}</h2>
+                <h2>
+                    ${team.name}
+                </h2>
 
                 <p>
-                    <strong>Country:</strong>
+                    <strong>
+                        Country:
+                    </strong>
+
                     ${team.country}
                 </p>
 
                 <p>
-                    <strong>Founded:</strong>
+                    <strong>
+                        Founded:
+                    </strong>
+
                     ${team.founded || "Unknown"}
                 </p>
 
                 <p>
-                    <strong>Stadium:</strong>
+                    <strong>
+                        Stadium:
+                    </strong>
+
                     ${venue?.name || "Unknown"}
                 </p>
 
                 <p>
-                    <strong>City:</strong>
+                    <strong>
+                        City:
+                    </strong>
+
                     ${venue?.city || "Unknown"}
                 </p>
 
@@ -132,6 +182,7 @@ function displayTeam(result) {
         </div>
     `;
 
+
     document
         .getElementById("favoriteButton")
         .addEventListener(
@@ -140,49 +191,97 @@ function displayTeam(result) {
         );
 }
 
+
+// LOAD SQUAD
+
 async function loadSquad(teamID) {
 
-    const response = await fetch(
-        `/api/squad?team=${teamID}`
-    );
+    try {
 
-    const data = await response.json();
+        const response =
+            await fetch(
+                `/api/squad?team=${teamID}`
+            );
 
-    if (!data.response ||
-        data.response.length === 0) {
-        return;
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Squad data:",
+            data
+        );
+
+
+        if (
+            !data.response ||
+            data.response.length === 0
+        ) {
+
+            return;
+        }
+
+
+        const players =
+            data.response[0].players;
+
+
+        displayPlayers(players);
+
+        createPositionChart(players);
+
+
+    } catch (error) {
+
+        console.error(
+            "Squad error:",
+            error
+        );
+
     }
-
-    const players =
-        data.response[0].players;
-
-    displayPlayers(players);
-    createPositionChart(players);
 }
+
+
+// DISPLAY PLAYERS WITH SWIPER
 
 function displayPlayers(players) {
 
     const section =
-        document.getElementById("playerSection");
+        document.getElementById(
+            "playerSection"
+        );
 
     const slides =
-        document.getElementById("playerSlides");
+        document.getElementById(
+            "playerSlides"
+        );
 
-    section.classList.remove("hidden");
+
+    section.classList.remove(
+        "hidden"
+    );
+
 
     slides.innerHTML = "";
+
 
     players.forEach(player => {
 
         slides.innerHTML += `
-            <div class="swiper-slide player-card">
+
+            <div
+                class="swiper-slide player-card"
+            >
 
                 <img
                     src="${player.photo}"
                     alt="${player.name}"
                 >
 
-                <h3>${player.name}</h3>
+                <h3>
+                    ${player.name}
+                </h3>
 
                 <p>
                     ${player.position}
@@ -200,155 +299,244 @@ function displayPlayers(players) {
 
             </div>
         `;
+
     });
 
+
     if (playerSwiper) {
+
         playerSwiper.destroy(
             true,
             true
         );
+
     }
 
-    playerSwiper = new Swiper(
-        ".playerSwiper",
-        {
-            slidesPerView: 1,
-            spaceBetween: 20,
 
-            navigation: {
-                nextEl:
-                    ".swiper-button-next",
+    playerSwiper =
+        new Swiper(
+            ".playerSwiper",
+            {
 
-                prevEl:
-                    ".swiper-button-prev"
-            },
+                slidesPerView: 1,
 
-            breakpoints: {
+                spaceBetween: 20,
 
-                700: {
-                    slidesPerView: 2
+                navigation: {
+
+                    nextEl:
+                        ".swiper-button-next",
+
+                    prevEl:
+                        ".swiper-button-prev"
+
                 },
 
-                1000: {
-                    slidesPerView: 3
+                breakpoints: {
+
+                    700: {
+
+                        slidesPerView: 2
+
+                    },
+
+                    1000: {
+
+                        slidesPerView: 3
+
+                    }
+
                 }
+
             }
-        }
-    );
+        );
 }
+
+
+// CHART.JS
 
 function createPositionChart(players) {
 
     const section =
-        document.getElementById("chartSection");
+        document.getElementById(
+            "chartSection"
+        );
 
-    section.classList.remove("hidden");
+
+    section.classList.remove(
+        "hidden"
+    );
+
 
     const counts = {
+
         Goalkeeper: 0,
+
         Defender: 0,
+
         Midfielder: 0,
+
         Attacker: 0
+
     };
+
 
     players.forEach(player => {
 
-        if (counts[player.position] !== undefined) {
+        if (
+            counts[player.position] !==
+            undefined
+        ) {
+
             counts[player.position]++;
+
         }
 
     });
 
+
     if (positionChart) {
+
         positionChart.destroy();
+
     }
+
 
     const context =
         document
-            .getElementById("positionChart")
+            .getElementById(
+                "positionChart"
+            )
             .getContext("2d");
 
-    positionChart = new Chart(
-        context,
-        {
-            type: "bar",
 
-            data: {
-                labels:
-                    Object.keys(counts),
+    positionChart =
+        new Chart(
+            context,
+            {
 
-                datasets: [
-                    {
-                        label:
-                            "Number of Players",
+                type: "bar",
 
-                        data:
-                            Object.values(counts)
-                    }
-                ]
-            },
+                data: {
 
-            options: {
+                    labels:
+                        Object.keys(
+                            counts
+                        ),
 
-                responsive: true,
+                    datasets: [
 
-                scales: {
+                        {
 
-                    y: {
-                        beginAtZero: true,
+                            label:
+                                "Number of Players",
 
-                        ticks: {
-                            precision: 0
+                            data:
+                                Object.values(
+                                    counts
+                                )
+
                         }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero:
+                                true,
+
+                            ticks: {
+
+                                precision:
+                                    0
+
+                            }
+
+                        }
+
                     }
 
                 }
 
             }
-        }
-    );
+        );
 }
+
+
+// LOAD MATCH HISTORY
 
 async function loadFixtures(teamID) {
 
-    const response = await fetch(
-        `/api/fixtures?team=${teamID}`
-    );
+    try {
 
-    const data =
-        await response.json();
+        const response =
+            await fetch(
+                `/api/fixtures?team=${teamID}`
+            );
 
-    const section =
-        document.getElementById("matchSection");
 
-    section.classList.remove("hidden");
+        const data =
+            await response.json();
 
-    displayMatches(
-        data.upcoming,
-        "upcomingMatches",
-        false
-    );
 
-    displayMatches(
-        data.recent,
-        "recentMatches",
-        true
-    );
+        console.log(
+            "Fixture data:",
+            data
+        );
+
+
+        const section =
+            document.getElementById(
+                "matchSection"
+            );
+
+
+        section.classList.remove(
+            "hidden"
+        );
+
+
+        displayMatches(
+            data.matches
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Fixture error:",
+            error
+        );
+
+    }
 }
 
-function displayMatches(
-    matches,
-    elementID,
-    completed
-) {
+
+// DISPLAY MATCHES
+
+function displayMatches(matches) {
 
     const container =
-        document.getElementById(elementID);
+        document.getElementById(
+            "matches"
+        );
+
 
     container.innerHTML = "";
 
-    if (!matches ||
-        matches.length === 0) {
+
+    if (
+        !matches ||
+        matches.length === 0
+    ) {
 
         container.innerHTML =
             "<p>No matches available.</p>";
@@ -356,118 +544,200 @@ function displayMatches(
         return;
     }
 
+
     matches.forEach(match => {
 
         const date =
             new Date(
                 match.fixture.date
-            ).toLocaleString();
+            ).toLocaleDateString();
 
-        let score = "";
-
-        if (completed) {
-
-            score = `
-                <strong>
-                    ${match.goals.home}
-                    -
-                    ${match.goals.away}
-                </strong>
-            `;
-        }
 
         container.innerHTML += `
+
             <div class="match-card">
 
-                <p>${date}</p>
-
                 <p>
-                    ${match.teams.home.name}
-                    ${score}
-                    ${match.teams.away.name}
+                    <strong>
+                        ${match.league.name}
+                    </strong>
                 </p>
 
                 <p>
-                    ${match.fixture.venue?.name || ""}
+                    ${date}
+                </p>
+
+                <p>
+
+                    ${match.teams.home.name}
+
+                    <strong>
+
+                        ${match.goals.home}
+
+                        -
+
+                        ${match.goals.away}
+
+                    </strong>
+
+                    ${match.teams.away.name}
+
+                </p>
+
+                <p>
+
+                    ${match.fixture.venue?.name
+                        || "Venue unavailable"}
+
                 </p>
 
             </div>
         `;
+
     });
 }
+
+
+// SAVE FAVORITE
 
 async function saveFavorite() {
 
     if (!currentTeam) {
+
         return;
+
     }
+
 
     const team =
         currentTeam.team;
 
-    const response = await fetch(
-        "/api/favorites",
-        {
-            method: "POST",
 
-            headers: {
-                "Content-Type":
-                    "application/json"
-            },
+    try {
 
-            body: JSON.stringify({
-                team_id: team.id,
-                team_name: team.name,
-                team_logo: team.logo
-            })
-        }
-    );
+        const response =
+            await fetch(
+                "/api/favorites",
+                {
 
-    const result =
-        await response.json();
+                    method: "POST",
 
-    console.log(result);
+                    headers: {
 
-    loadFavorites();
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            team_id:
+                                team.id,
+
+                            team_name:
+                                team.name,
+
+                            team_logo:
+                                team.logo
+
+                        })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "Favorite saved:",
+            result
+        );
+
+
+        loadFavorites();
+
+
+    } catch (error) {
+
+        console.error(
+            "Favorite error:",
+            error
+        );
+
+    }
 }
+
+
+// LOAD FAVORITES
 
 async function loadFavorites() {
 
-    const response = await fetch(
-        "/api/favorites"
-    );
+    try {
 
-    const favorites =
-        await response.json();
+        const response =
+            await fetch(
+                "/api/favorites"
+            );
 
-    const container =
-        document.getElementById("favorites");
 
-    container.innerHTML = "";
+        const favorites =
+            await response.json();
 
-    if (favorites.length === 0) {
 
-        container.innerHTML =
-            "<p>No favorites saved.</p>";
+        const container =
+            document.getElementById(
+                "favorites"
+            );
 
-        return;
+
+        container.innerHTML = "";
+
+
+        if (
+            !favorites ||
+            favorites.length === 0
+        ) {
+
+            container.innerHTML =
+                "<p>No favorites saved.</p>";
+
+            return;
+        }
+
+
+        favorites.forEach(team => {
+
+            container.innerHTML += `
+
+                <div class="favorite-card">
+
+                    <img
+                        src="${team.team_logo}"
+                        alt="${team.team_name}"
+                    >
+
+                    <span>
+
+                        ${team.team_name}
+
+                    </span>
+
+                </div>
+            `;
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Favorites error:",
+            error
+        );
+
     }
-
-    favorites.forEach(team => {
-
-        container.innerHTML += `
-            <div class="favorite-card">
-
-                <img
-                    src="${team.team_logo}"
-                    alt="${team.team_name}"
-                >
-
-                <span>
-                    ${team.team_name}
-                </span>
-
-            </div>
-        `;
-    });
 }

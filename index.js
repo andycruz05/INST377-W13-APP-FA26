@@ -18,10 +18,12 @@ const supabase = createClient(
 
 // HOME PAGE
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
+    res.sendFile(
+        path.join(__dirname, "public", "index.html")
+    );
 });
 
-// SEARCH FOR TEAM
+// SEARCH FOR A TEAM
 app.get("/api/team", async (req, res) => {
     const teamName = req.query.search;
 
@@ -42,18 +44,27 @@ app.get("/api/team", async (req, res) => {
         );
 
         const data = await response.json();
+
         res.json(data);
 
     } catch (error) {
+        console.error(error);
+
         res.status(500).json({
-            error: "Unable to retrieve team"
+            error: "Unable to retrieve team information"
         });
     }
 });
 
-// GET CURRENT SQUAD
+// GET TEAM SQUAD
 app.get("/api/squad", async (req, res) => {
     const teamID = req.query.team;
+
+    if (!teamID) {
+        return res.status(400).json({
+            error: "Team ID is required"
+        });
+    }
 
     try {
         const response = await fetch(
@@ -66,43 +77,55 @@ app.get("/api/squad", async (req, res) => {
         );
 
         const data = await response.json();
+
         res.json(data);
 
     } catch (error) {
+        console.error(error);
+
         res.status(500).json({
             error: "Unable to retrieve squad"
         });
     }
 });
 
-// GET RECENT AND UPCOMING MATCHES
+// GET 2024-25 MATCH HISTORY
 app.get("/api/fixtures", async (req, res) => {
     const teamID = req.query.team;
 
+    if (!teamID) {
+        return res.status(400).json({
+            error: "Team ID is required"
+        });
+    }
+
     try {
-        const headers = {
-            "x-apisports-key": process.env.FOOTBALL_API_KEY
-        };
-
-        const upcomingResponse = await fetch(
-            `https://v3.football.api-sports.io/fixtures?team=${teamID}&next=5`,
-            { headers }
+        const response = await fetch(
+            `https://v3.football.api-sports.io/fixtures?team=${teamID}&season=2024`,
+            {
+                headers: {
+                    "x-apisports-key": process.env.FOOTBALL_API_KEY
+                }
+            }
         );
 
-        const recentResponse = await fetch(
-            `https://v3.football.api-sports.io/fixtures?team=${teamID}&last=5`,
-            { headers }
-        );
+        const data = await response.json();
 
-        const upcomingData = await upcomingResponse.json();
-        const recentData = await recentResponse.json();
+        const matches = (data.response || [])
+            .sort((a, b) =>
+                new Date(b.fixture.date) -
+                new Date(a.fixture.date)
+            )
+            .slice(0, 10);
 
         res.json({
-            upcoming: upcomingData.response,
-            recent: recentData.response
+            matches: matches,
+            errors: data.errors
         });
 
     } catch (error) {
+        console.error(error);
+
         res.status(500).json({
             error: "Unable to retrieve fixtures"
         });
@@ -111,7 +134,6 @@ app.get("/api/fixtures", async (req, res) => {
 
 // GET FAVORITES FROM SUPABASE
 app.get("/api/favorites", async (req, res) => {
-
     const { data, error } = await supabase
         .from("favorites")
         .select("*");
@@ -127,12 +149,17 @@ app.get("/api/favorites", async (req, res) => {
 
 // ADD FAVORITE TO SUPABASE
 app.post("/api/favorites", async (req, res) => {
-
     const {
         team_id,
         team_name,
         team_logo
     } = req.body;
+
+    if (!team_id || !team_name) {
+        return res.status(400).json({
+            error: "Team information is required"
+        });
+    }
 
     const { data, error } = await supabase
         .from("favorites")
