@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Soccer Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="soccer.html">Soccer Explorer</a>
+    </nav>
+
+    <h1>Soccer Explorer</h1>
+
+    <input
+        type="text"
+        id="teamSearch"
+        placeholder="Enter a team name"
+    >
+
+    <button onclick="searchTeam()">Search</button>
+
+    <div id="teamResults"></div>
+
+    <h2>Favorite Teams</h2>
+
+    <button onclick="loadFavorites()">
+        Load Favorites
+    </button>
+
+    <div id="favorites"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
