@@ -1,39 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Soccer Explorer</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    >
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-    <nav>
+<nav>
+
+    <h2>Soccer Team Explorer</h2>
+
+    <div>
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="soccer.html">Soccer Explorer</a>
-    </nav>
+    </div>
+
+</nav>
+
+<main>
 
     <h1>Soccer Explorer</h1>
 
-    <input
-        type="text"
-        id="teamSearch"
-        placeholder="Enter a team name"
-    >
+    <section class="search-section">
 
-    <button onclick="searchTeam()">Search</button>
+        <input
+            type="text"
+            id="teamSearch"
+            placeholder="Enter a team such as Arsenal"
+        >
 
-    <div id="teamResults"></div>
+        <button id="searchButton">
+            Search
+        </button>
 
-    <h2>Favorite Teams</h2>
+    </section>
 
-    <button onclick="loadFavorites()">
-        Load Favorites
-    </button>
+    <p id="message"></p>
 
-    <div id="favorites"></div>
+    <section id="teamResults"></section>
 
-    <script src="script.js"></script>
+    <section id="playerSection" class="hidden">
+
+        <h2>Current Squad</h2>
+
+        <div class="swiper playerSwiper">
+
+            <div
+                id="playerSlides"
+                class="swiper-wrapper">
+            </div>
+
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+
+        </div>
+
+    </section>
+
+    <section id="chartSection" class="hidden">
+
+        <h2>Squad Positions</h2>
+
+        <div class="chart-container">
+            <canvas id="positionChart"></canvas>
+        </div>
+
+    </section>
+
+    <section id="matchSection" class="hidden">
+
+        <h2>Upcoming Matches</h2>
+
+        <div id="upcomingMatches"></div>
+
+        <h2>Recent Matches</h2>
+
+        <div id="recentMatches"></div>
+
+    </section>
+
+    <section>
+
+        <h2>Favorite Teams</h2>
+
+        <button id="loadFavoritesButton">
+            Load Favorites
+        </button>
+
+        <div id="favorites"></div>
+
+    </section>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+</script>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+<script src="script.js"></script>
 
 </body>
 </html>

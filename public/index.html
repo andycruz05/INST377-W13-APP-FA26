@@ -1,83 +1,42 @@
-const express = require("express");
-const path = require("path");
-const dotenv = require("dotenv");
-const { createClient } = require("@supabase/supabase-js");
+<!DOCTYPE html>
+<html lang="en">
 
-dotenv.config();
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-const app = express();
+    <title>Soccer Team Explorer</title>
 
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+    <link rel="stylesheet" href="style.css">
+</head>
 
-const supabase = createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_KEY
-);
+<body>
 
-// HOME PAGE
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
-});
+<nav>
+    <h2>Soccer Team Explorer</h2>
 
-// GET DATA FROM API-FOOTBALL
-app.get("/api/team", async (req, res) => {
-    const teamName = req.query.search;
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="soccer.html">Soccer Explorer</a>
+    </div>
+</nav>
 
-    try {
-        const response = await fetch(
-            `https://v3.football.api-sports.io/teams?search=${teamName}`,
-            {
-                headers: {
-                    "x-apisports-key": process.env.FOOTBALL_API_KEY
-                }
-            }
-        );
+<main class="home">
 
-        const data = await response.json();
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: "Unable to get team data" });
-    }
-});
+    <h1>Soccer Team Explorer</h1>
 
-// GET FAVORITES FROM SUPABASE
-app.get("/api/favorites", async (req, res) => {
-    const { data, error } = await supabase
-        .from("favorites")
-        .select("*");
+    <p>
+        Search for soccer clubs, view players and matches,
+        and save your favorite teams.
+    </p>
 
-    if (error) {
-        return res.status(500).json({ error: error.message });
-    }
+    <a class="main-button" href="soccer.html">
+        Start Exploring
+    </a>
 
-    res.json(data);
-});
+</main>
 
-// ADD FAVORITE TO SUPABASE
-app.post("/api/favorites", async (req, res) => {
-    const { team_id, team_name, team_logo } = req.body;
-
-    const { data, error } = await supabase
-        .from("favorites")
-        .insert([
-            {
-                team_id,
-                team_name,
-                team_logo
-            }
-        ])
-        .select();
-
-    if (error) {
-        return res.status(500).json({ error: error.message });
-    }
-
-    res.json(data);
-});
-
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`App running on port ${PORT}`);
-});
+</body>
+</html>
