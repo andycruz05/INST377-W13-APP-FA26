@@ -90,11 +90,7 @@ The production version of the application is deployed using Vercel.
 
 Vercel Deployment:
 
-`[INSERT VERCEL LINK]`
-
-GitHub Repository:
-
-`[INSERT GITHUB LINK]`
+https://inst-377-w13-app-fa-26.vercel.app/
 
 ## Testing
 
