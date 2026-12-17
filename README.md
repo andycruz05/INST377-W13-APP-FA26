@@ -29,4 +29,5 @@ The Developer Manual can be found here:
 
 Vercel Link:
 
-`https://vercel.com/soccer-explorer/inst-377-w13-app-fa-26`
+https://inst-377-w13-app-fa-26.vercel.app/
+
