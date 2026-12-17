@@ -1,0 +1,27 @@
+{
+  "name": "inst377-w13-app-fa26",
+  "version": "1.0.0",
+  "description": "App for Vercel",
+  "homepage": "https://github.com/andycruz05/INST377-W13-APP-FA26#readme",
+  "bugs": {
+    "url": "https://github.com/andycruz05/INST377-W13-APP-FA26/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andycruz05/INST377-W13-APP-FA26.git"
+  },
+  "license": "ISC",
+  "author": "Andy Cruz, Agustin Saldana",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
