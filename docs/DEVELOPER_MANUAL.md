@@ -1,92 +1,105 @@
-# Soccer Team Explorer
-
-## Description
-
-Soccer Team Explorer is a web application that allows users to
-search for soccer teams and view team information, current players,
-recent matches, and upcoming matches.
-
-Users can also save favorite teams using a Supabase database.
-
-Soccer information is provided by API Football.
-
-## Target Browsers
-
-The application is designed for current versions of:
-
-Google Chrome
-
-Microsoft Edge
-
-Mozilla Firefox
-
-Safari
-
-The website also uses responsive CSS for mobile browsers.
-
-## Developer Manual
-
-See the Developer Manual below and in:
-
-docs/DEVELOPER_MANUAL.md
-
-
 # Developer Manual
 
 ## Audience
 
-This manual is intended for future developers who may continue
-development of Soccer Team Explorer.
+This manual is intended for future developers who may continue working on Soccer Team Explorer.
 
-The developer should understand general JavaScript, Node.js,
-Express, REST APIs, HTML, CSS, and databases.
+Developers should understand basic HTML, CSS, JavaScript, Node.js, Express, REST APIs, and databases. They do not need previous knowledge of this specific project.
 
 ## Installation
 
 Clone the GitHub repository.
 
-Open the project folder.
+Open the project folder in VS Code.
 
-Install dependencies:
+Install the dependencies:
 
+```bash
 npm install
+```
 
-Create a .env file containing:
+Create a `.env` file in the root of the project.
 
-FOOTBALL_API_KEY
+Add:
 
-SUPABASE_URL
+```text
+FOOTBALL_API_KEY=YOUR_API_KEY
+SUPABASE_URL=YOUR_SUPABASE_URL
+SUPABASE_KEY=YOUR_SUPABASE_KEY
+```
 
-SUPABASE_KEY
+Make sure `.gitignore` contains:
 
-Run the application:
+```text
+.env
+node_modules
+```
 
+## Running the Application
+
+Run:
+
+```bash
 npm start
+```
 
-The local application will run at:
+The application will run locally at:
 
+```text
 http://localhost:3000
+```
 
-## Tests
+The Soccer Explorer page can be opened at:
 
-Backend API routes can be tested using Insomnia.
+```text
+http://localhost:3000/soccer.html
+```
 
-Test:
+## Testing
 
+The backend API endpoints can be tested using Insomnia.
+
+### Team Search
+
+```text
 GET /api/team?search=Arsenal
+```
 
+### Squad
+
+```text
 GET /api/squad?team=42
+```
 
+### Fixtures
+
+```text
 GET /api/fixtures?team=42
+```
 
+### Get Favorites
+
+```text
 GET /api/favorites
+```
 
+### Add Favorite
+
+```text
 POST /api/favorites
+```
 
-The front end can also be tested by opening Soccer Explorer,
-searching for a team, and saving it as a favorite.
+Example JSON body:
 
-## Server API
+```json
+{
+  "team_id": 42,
+  "team_name": "Arsenal",
+  "team_logo": "https://example.com/logo.png"
+}
+```
+
+## Server API Endpoints
 
 ### GET /api/team
 
@@ -94,62 +107,53 @@ Retrieves team information from API Football.
 
 Example:
 
+```text
 /api/team?search=Arsenal
+```
 
 ### GET /api/squad
 
-Retrieves the current squad for a team from API Football.
+Retrieves the current squad for a selected team from API Football.
 
 Example:
 
+```text
 /api/squad?team=42
+```
 
 ### GET /api/fixtures
 
-Retrieves recent and upcoming matches from API Football.
+Retrieves recent and upcoming matches for a selected team from API Football.
 
 Example:
 
+```text
 /api/fixtures?team=42
+```
 
 ### GET /api/favorites
 
-Retrieves saved favorite teams from Supabase.
+Retrieves saved favorite teams from the Supabase database.
 
 ### POST /api/favorites
 
-Adds a favorite team to Supabase.
-
-Expected JSON body:
-
-{
-    "team_id": 42,
-    "team_name": "Arsenal",
-    "team_logo": "URL"
-}
+Adds a new favorite team to the Supabase database.
 
 ## Known Bugs
 
-Incorrect or incomplete team names may return unexpected search results.
+A misspelled or incomplete team name may return no results or unexpected results.
 
-API requests may fail if the API Football daily request limit
-has been reached.
+The same team can currently be added to favorites more than once.
 
-Saving the same team multiple times may create duplicate favorite
-records.
+API Football requests may fail if the daily API request limit is reached.
 
 ## Future Development
 
-Future development could include:
+Future improvements could include:
 
-User accounts
-
-Removing favorite teams
-
-League standings
-
-Player statistics
-
-Live scores
-
-More filtering options
+- User accounts
+- Removing teams from favorites
+- League standings
+- More player statistics
+- Live scores
+- More search and filtering options
